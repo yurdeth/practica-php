@@ -1,0 +1,157 @@
+# ============================================
+# .gitignore para Proyecto PHP MVC
+# ============================================
+
+# ============================================
+# Archivos de Configuración Sensibles
+# ============================================
+# NO subir credenciales de base de datos ni claves secretas
+config/config.php
+config/*.local.php
+.env
+.env.*
+!.env.example
+
+# ============================================
+# Logs y Archivos Temporales
+# ============================================
+logs/*.log
+logs/*.txt
+*.log
+*.tmp
+*.temp
+temp/
+tmp/
+
+# Mantener la carpeta logs pero no su contenido
+!logs/.gitkeep
+
+# ============================================
+# IDEs y Editores
+# ============================================
+
+# PhpStorm / IntelliJ IDEA
+.idea/
+*.iml
+*.iws
+*.ipr
+
+# Visual Studio Code
+.vscode/
+*.code-workspace
+
+# Sublime Text
+*.sublime-project
+*.sublime-workspace
+
+# NetBeans
+nbproject/
+nbbuild/
+dist/
+nbdist/
+
+# Eclipse
+.buildpath
+.project
+.settings/
+
+# Vim
+*.swp
+*.swo
+*~
+
+# ============================================
+# Sistema Operativo
+# ============================================
+
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+._*
+
+# Windows
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+$RECYCLE.BIN/
+
+# Linux
+*~
+.directory
+.Trash-*
+
+# ============================================
+# Dependencias y Paquetes
+# ============================================
+
+# Composer
+vendor/
+composer.lock
+composer.phar
+
+# NPM (si llegas a usar Node.js para compilar assets)
+node_modules/
+package-lock.json
+yarn.lock
+
+# ============================================
+# Archivos de Build y Compilación
+# ============================================
+build/
+dist/
+*.min.js
+*.min.css
+*.map
+
+# ============================================
+# Cache y Sesiones
+# ============================================
+cache/
+*.cache
+sessions/
+
+# ============================================
+# Uploads y Archivos de Usuario
+# ============================================
+# Si tienes carpeta de uploads, descomenta esto:
+# uploads/
+# public/uploads/
+# !public/uploads/.gitkeep
+
+# ============================================
+# Backups y Copias de Seguridad
+# ============================================
+*.sql
+*.sql.gz
+*.bak
+*.backup
+backup/
+backups/
+
+# ============================================
+# Archivos de Testing
+# ============================================
+phpunit.xml
+.phpunit.result.cache
+coverage/
+.coverage
+
+# ============================================
+# Otros
+# ============================================
+
+# Archivos de imágenes de documentación (si quieres ignorarlos)
+img.png
+img_*.png
+screenshot*.png
+
+# Certificados SSL locales
+*.pem
+*.key
+*.crt
+*.csr
+
+# Archivos de configuración local de servidor
+nginx-local.conf
+apache-local.conf

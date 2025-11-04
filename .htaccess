@@ -1,0 +1,42 @@
+# Habilitar el motor de reescritura de URLs
+RewriteEngine On
+
+# Establecer la base para las reglas de reescritura
+RewriteBase /practica-php/
+
+# Si el archivo o directorio existe, mostrarlo directamente
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+
+# Redirigir todas las peticiones a index.php
+RewriteRule ^(.+)$ index.php?url=$1 [QSA,L]
+
+# Prevenir el acceso directo a archivos sensibles
+<FilesMatch "^\.">
+    Order allow,deny
+    Deny from all
+</FilesMatch>
+
+# Proteger archivos de configuración
+<Files "config.php">
+    Order allow,deny
+    Deny from all
+</Files>
+
+# Configuración de seguridad
+<IfModule mod_headers.c>
+    # Prevenir clickjacking
+    Header always set X-Frame-Options "SAMEORIGIN"
+
+    # Prevenir MIME sniffing
+    Header always set X-Content-Type-Options "nosniff"
+
+    # Activar XSS protection
+    Header always set X-XSS-Protection "1; mode=block"
+</IfModule>
+
+# Desactivar la lista de directorios
+Options -Indexes
+
+# Establecer página de error personalizada (opcional)
+# ErrorDocument 404 /practica-php/error/404
